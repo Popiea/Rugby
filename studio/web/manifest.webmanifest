@@ -1,0 +1,10 @@
+{
+  "name": "Cultură Ovală – AI Video Studio",
+  "short_name": "Cultură Ovală",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08110d",
+  "theme_color": "#08110d",
+  "lang": "ro",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

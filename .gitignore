@@ -1,0 +1,17 @@
+# === PROTECȚIE: filmările și videoclipurile NU ajung niciodată în repository (care e public) ===
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.m4v
+*.mkv
+*.avi
+*.mp3
+*.m4a
+*.wav
+*.trf
+studio/data/
+data/
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,11 @@
+{
+  "name": "Cultură Ovală – AI Video Studio",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 4 },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter && pip install -r studio/requirements.txt",
+  "postAttachCommand": "STUDIO_DATA=/workspaces/studio-data nohup studio/run.sh > /tmp/studio.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Cultură Ovală Studio", "onAutoForward": "openBrowser" }
+  }
+}

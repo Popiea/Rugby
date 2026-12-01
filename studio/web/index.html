@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08110d">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Cultură Ovală – AI Video Studio</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <button class="back hidden" id="backBtn" aria-label="Înapoi">‹</button>
+  <div class="brand">
+    <svg viewBox="0 0 64 40" class="mark" aria-hidden="true"><ellipse cx="32" cy="20" rx="29" ry="17" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 20h36M24 13v14M32 12v16M40 13v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><b>Cultură Ovală</b><small>AI Video Studio</small></div>
+  </div>
+</header>
+
+<main id="app">
+  <!-- PIN -->
+  <section id="vPin" class="view hidden">
+    <div class="card center">
+      <h2>Acces protejat</h2>
+      <p class="muted">Introdu codul PIN al studioului.</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN" autocomplete="current-password">
+      <button class="btn primary wide" id="pinBtn">Intră</button>
+      <p class="err" id="pinErr"></p>
+    </div>
+  </section>
+
+  <!-- LISTA PROIECTE -->
+  <section id="vHome" class="view hidden">
+    <div class="hero">
+      <h1>Montaj profesionist<br><span>direct din telefon</span></h1>
+      <p>Încarcă filmările de la meci. Studioul alege cele mai bune faze, le montează pe ritmul muzicii și îți dă un video gata de publicat.</p>
+      <button class="btn primary wide" id="newProject">＋ Proiect nou</button>
+    </div>
+    <h3 class="sec">Proiectele tale</h3>
+    <div id="projectList" class="plist"></div>
+    <p class="muted small" id="retention"></p>
+  </section>
+
+  <!-- PROIECT -->
+  <section id="vProject" class="view hidden">
+    <div class="ptitle">
+      <input id="pName" class="name-input" maxlength="80" aria-label="Numele proiectului">
+      <button class="icon-btn" id="delProject" title="Șterge proiectul">🗑</button>
+    </div>
+    <nav class="steps" id="steps">
+      <button data-step="1" class="on"><i>1</i>Materiale</button>
+      <button data-step="2"><i>2</i>Stil</button>
+      <button data-step="3"><i>3</i>Rezultat</button>
+    </nav>
+
+    <!-- PAS 1 -->
+    <div class="step" data-step="1">
+      <label class="drop" id="dropClips">
+        <input type="file" id="fileClips" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" multiple>
+        <span class="drop-ic">⬆</span>
+        <b>Adaugă filmări</b>
+        <small>MP4 sau MOV · poți selecta mai multe deodată</small>
+      </label>
+      <div id="uploads"></div>
+      <div id="clips" class="clips"></div>
+
+      <div class="grid2">
+        <div class="card asset" id="musicCard">
+          <div class="asset-h"><span>🎵</span><b>Muzică</b></div>
+          <div class="asset-body" id="musicBody"><p class="muted small">Opțional. Melodia ta (MP3, M4A, WAV). Tăieturile se vor potrivi pe ritm.</p></div>
+          <label class="btn ghost sm">Alege fișier<input type="file" id="fileMusic" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg" hidden></label>
+        </div>
+        <div class="card asset" id="logoCard">
+          <div class="asset-h"><span>🛡</span><b>Logo</b></div>
+          <div class="asset-body" id="logoBody"><p class="muted small">Opțional. PNG cu fundal transparent.</p></div>
+          <label class="btn ghost sm">Alege imagine<input type="file" id="fileLogo" accept="image/png,image/jpeg,image/webp" hidden></label>
+        </div>
+      </div>
+      <button class="btn primary wide next" data-goto="2">Continuă la stil ›</button>
+    </div>
+
+    <!-- PAS 2 -->
+    <div class="step hidden" data-step="2">
+      <div class="card">
+        <h3>Descrie montajul în cuvintele tale</h3>
+        <textarea id="prompt" rows="4" placeholder="Ex: Reels de 45 de secunde, dramatic, mult slow motion la placaje, să se audă publicul. Titlu: „CSM București – Steaua”"></textarea>
+        <div class="row">
+          <button class="btn primary" id="applyPrompt">✨ Aplică descrierea</button>
+          <button class="btn ghost sm" id="examples">Exemple</button>
+        </div>
+        <div id="notes" class="notes"></div>
+      </div>
+
+      <div class="card">
+        <h3>Durată <span class="val" id="durVal"></span></h3>
+        <input type="range" id="duration" min="0" max="100" step="1">
+        <div class="chips" id="durPresets"></div>
+      </div>
+
+      <div class="card">
+        <h3>Format</h3>
+        <div class="chips formats" data-key="aspect">
+          <button data-v="9:16"><i style="--w:9;--h:16"></i>9:16<small>Reels · TikTok</small></button>
+          <button data-v="16:9"><i style="--w:16;--h:9"></i>16:9<small>YouTube</small></button>
+          <button data-v="4:5"><i style="--w:4;--h:5"></i>4:5<small>Feed</small></button>
+          <button data-v="1:1"><i style="--w:1;--h:1"></i>1:1<small>Pătrat</small></button>
+        </div>
+        <h4>Calitate export</h4>
+        <div class="chips" data-key="resolution">
+          <button data-v="1080">Full HD</button><button data-v="2160">4K</button>
+        </div>
+        <h4>Încadrare (când formatul diferă de filmare)</h4>
+        <div class="chips" data-key="reframe">
+          <button data-v="inteligent">Urmărește acțiunea</button><button data-v="fundal">Cadru întreg + fundal estompat</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Stil vizual</h3>
+        <h4>Color grading</h4>
+        <div class="chips" data-key="grade">
+          <button data-v="cinematic">Cinematic</button><button data-v="natural">Natural</button><button data-v="vibrant">Vibrant</button>
+          <button data-v="dramatic">Dramatic</button><button data-v="cald">Cald</button><button data-v="rece">Rece</button>
+          <button data-v="alb-negru">Alb-negru</button><button data-v="vintage">Vintage</button>
+        </div>
+        <label class="tog"><input type="checkbox" data-key="auto_exposure"><span></span>Corecție automată a expunerii</label>
+        <label class="tog"><input type="checkbox" data-key="vignette"><span></span>Vignetare (margini întunecate)</label>
+        <h4>Stabilizare</h4>
+        <div class="chips" data-key="stabilize">
+          <button data-v="auto">Automată</button><button data-v="da">Pe tot</button><button data-v="nu">Oprită</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ritm &amp; mișcare</h3>
+        <h4>Ritmul montajului</h4>
+        <div class="chips" data-key="pace">
+          <button data-v="dinamic">Dinamic</button><button data-v="echilibrat">Echilibrat</button><button data-v="calm">Calm</button>
+        </div>
+        <h4>Slow motion</h4>
+        <div class="chips" data-key="slowmo">
+          <button data-v="nu">Fără</button><button data-v="auto">Pe fazele-cheie</button><button data-v="mult">Mult</button>
+        </div>
+        <label class="tog"><input type="checkbox" data-key="speed_ramp"><span></span>Speed ramping (accelerare/încetinire lină)</label>
+        <h4>Tranziții</h4>
+        <div class="chips" data-key="transitions">
+          <button data-v="cinematic">Cinematice</button><button data-v="dinamic">Dinamice</button><button data-v="fade">Fade</button><button data-v="taieturi">Doar tăieturi</button>
+        </div>
+        <h4>Ordinea fazelor</h4>
+        <div class="chips" data-key="order">
+          <button data-v="cronologic">Cronologic</button><button data-v="intensitate">Crescendo (cele mai bune la final)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Sunet</h3>
+        <label class="slider">Muzică <output id="mvOut"></output><input type="range" data-key="music_volume" min="0" max="1" step="0.05"></label>
+        <label class="slider">Atmosfera originală (public, impacturi) <output id="avOut"></output><input type="range" data-key="ambient_volume" min="0" max="1" step="0.05"></label>
+        <label class="tog"><input type="checkbox" data-key="beat_sync"><span></span>Tăieturi sincronizate cu bătăile muzicii</label>
+      </div>
+
+      <div class="card">
+        <h3>Titluri, logo, watermark</h3>
+        <label class="tog"><input type="checkbox" data-key="intro.enabled"><span></span>Intro cu titlu animat</label>
+        <input data-key="intro.title" placeholder="Titlu (ex: CSM – STEAUA)" maxlength="80">
+        <input data-key="intro.subtitle" placeholder="Subtitlu (ex: Superliga · Etapa 5)" maxlength="80">
+        <label class="tog"><input type="checkbox" data-key="outro.enabled"><span></span>Outro</label>
+        <input data-key="outro.text" placeholder="Text final" maxlength="80">
+        <input data-key="outro.subtext" placeholder="Text secundar (ex: @culturaovala)" maxlength="80">
+        <label class="tog"><input type="checkbox" data-key="logo.enabled"><span></span>Logo pe video</label>
+        <div class="chips" data-key="logo.position">
+          <button data-v="stanga-sus">↖ Stânga sus</button><button data-v="dreapta-sus">↗ Dreapta sus</button>
+          <button data-v="stanga-jos">↙ Stânga jos</button><button data-v="dreapta-jos">↘ Dreapta jos</button>
+        </div>
+        <label class="slider">Opacitate logo <output id="loOut"></output><input type="range" data-key="logo.opacity" min="0.1" max="1" step="0.05"></label>
+        <label class="slider">Mărime logo <output id="lsOut"></output><input type="range" data-key="logo.size" min="0.05" max="0.3" step="0.01"></label>
+        <input data-key="watermark.text" placeholder="Watermark text (ex: @culturaovala)" maxlength="80">
+      </div>
+      <p class="muted small center" id="saveState"></p>
+      <button class="btn primary wide next" data-goto="3">Continuă la rezultat ›</button>
+    </div>
+
+    <!-- PAS 3 -->
+    <div class="step hidden" data-step="3">
+      <div class="card">
+        <h3>Generează</h3>
+        <p class="muted small" id="genInfo"></p>
+        <div class="row">
+          <button class="btn ghost" id="btnPreview">👁 Previzualizare rapidă</button>
+          <button class="btn primary" id="btnExport">⬇ Export final</button>
+        </div>
+        <div id="jobBox" class="job hidden">
+          <div class="job-h"><b id="jobStage"></b><span id="jobPct"></span></div>
+          <div class="bar"><i id="jobBar"></i></div>
+          <div class="row between"><small class="muted" id="jobEta"></small><button class="btn ghost sm" id="jobCancel">Anulează</button></div>
+          <p class="muted small">Poți închide ecranul: procesarea continuă pe server.</p>
+        </div>
+        <p class="err" id="genErr"></p>
+      </div>
+      <div id="planBox"></div>
+      <div id="renders"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
